@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "../../icons";
 import Label from "../form/Label";
 import Input from "../form/input/InputField";
@@ -15,6 +15,7 @@ import Cookies from "js-cookie";
 import { STORAGE_KEYS } from "@/lib/constants";
 
 export default function SignInForm() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
   const mutation = useMutation({
@@ -22,6 +23,7 @@ export default function SignInForm() {
     onSuccess: (data) => {
       Cookies.set(STORAGE_KEYS.ACCESS_TOKEN, data.token);
       toast.success("User logged in.");
+      navigate("/");
     },
     onError: (err) => {
       toast.error(err.message || "Failed to login");
@@ -116,7 +118,7 @@ export default function SignInForm() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3"></div>
                   <Link
-                    to="/reset-password"
+                    to="/forgot-password"
                     className="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400"
                   >
                     Forgot password?

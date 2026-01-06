@@ -9,3 +9,12 @@ export interface loginValues {
   email: string;
   password: string;
 }
+
+export interface ForgotPasswordValues {
+  email: string;
+}
+
+export interface VerifyOtpValues {
+  reset_token: string;
+  otp: string;
+}

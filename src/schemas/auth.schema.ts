@@ -28,3 +28,8 @@ export const loginSchema = z.object({
     .min(6, "Password must be atleast 6 characters")
     .nonempty("Password is required"),
 });
+
+export const forgotPasswordSchema = z.object({
+  email: z.email("Invalid email format").nonempty("Email cannot be null"),
+});
+
